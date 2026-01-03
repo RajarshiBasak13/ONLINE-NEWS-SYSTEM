@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+<style>
+body{
+background-color:white;
+}
+table tr td a:link{
+color:red;
+}
+table tr td a:visited{
+color:red;
+}
+table tr td{
+border:0px solid njh;
+width:270px;
+margin:0px 20px;
+background-color:#dddddd;
+}
+</style>
+</head>
+<body>
+
+<h1 style="border-bottom:3px solid red;text-align:center;margin:0px;color:rgb(0,155,255);width:1350px;background-color:red;">NEWSROOM</h1>
+<table style="width:1350px;border-collapse:collapse;">
+<tr style="text-align:center;background-color:darkcyne;" class="h">
+<td><a href="home.jsp" style="text-decoration:none;font-size:120%;">HOME</a></td>
+<td><a href="profile.jsp" style="text-decoration:none;font-size:120%;">PROFILE</a></td>
+<td><a href="write-news.jsp" style="text-decoration:none;font-size:120%;">WRITE NEWS</a></td>
+<td><a href="requestnews.jsp" style="text-decoration:none;font-size:120%;">REQUESTED NEWS</a></td>
+<td><a href="approved.jsp" style="text-decoration:none;font-size:120%;">APPROVED NEWS</a></td>
+</tr>
+</table>
+
+<h3 style="text-align:center;">AFTER SEARCH,<%=t%> NO OF <%String s=(t>1)?"RESULTS":"RESULT";out.print(s); %> FOUND.</h3>
+
+<hr>
+	<table style="border:3px solid red;margin:20px 500px;width:500px;">
+	<tr>
+	<td>PAPER NAME:</td>
+	<td><%=rs.getString(2)%></td>
+	</tr>
+	
+	<tr>
+	<td>TIME</td>
+	<td><%=rs.getString(16)%></td>
+	</tr>
+	
+    <tr>
+	<td>DATE</td>
+	<td><%=rs.getString(3)%></td>
+	</tr>
+	
+	<tr>
+	<td>HEADLINE</td>
+	<td><%=rs.getString(4)%></td>
+	</tr>
+	
+	<tr>
+	<td>IMAGE</td>
+	<td><img src="<%=rs.getString(5)%>" width="200px" height="200px"></td>
+	</tr>
+	
+	<tr>
+	<td>CONTENT</td>
+	<td><%=rs.getString(6)%></td>
+	</tr>
+	
+	<tr>
+	<td>PUBLISHER</td>
+	<td><%=rs.getString(7)%></td>
+	</tr>
+	
+	<tr>
+	<td>PUBLISHED</td>
+	<td><%=rs.getString(8)%></td>
+	</tr>
+	
+	<tr>
+	<td>GENRE</td>
+	<td><%=rs.getString(9)%>)</td>
+	</tr>
+	
+	<tr>
+	<td>COUNTRY</td>
+	<td><%=rs.getString(10)%></td>
+	</tr>
+	
+	<tr>
+	<td>STATE</td>
+	<td><%=rs.getString(11)%></td>
+	</tr>
+	
+	<tr>
+	<td>CITY</td>
+	<td><%=rs.getString(12)%></td>
+	</tr>
+	
+	<tr>
+	<td>TRENDING</td>
+	<td><%=rs.getString(13)%></td>
+	</tr>
+	
+	<tr>
+	<td>VIEW</td>
+	<td><%=rs.getString(14)%></td>
+	</tr>
+	
+	<tr>
+	<td style="text-align:center;" colspan="2">
+	<form action="delete.jsp" method="post">
+	<input type="hidden" value=<%=y%> name="raj1">
+	<input type="hidden" value="u" name="decide">
+	<input type="submit" value="delete">
+	</form>
+	</td>
+	</tr>
+	
+	</table>
+	<hr>
+	
+<%} %>
+<form action="home.jsp" method="post" style="text-align:center;border:0px solid red;width:100px;margin:0px 620px; ">
+<input type="submit" value="GO TO HOME">
+</form>
+</body>
+</html>

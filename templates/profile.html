@@ -1,0 +1,93 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+<style>
+body{
+background-color:#dddddd;
+}
+table tr td a:link{
+color:red;
+}
+table tr td a:visited{
+color:red;
+}
+table tr td{
+border:0px solid njh;
+width:270px;
+margin:0px 20px;
+background-color:#dddddd;
+}
+</style>
+</head>
+<body>
+<h1 style="border-bottom:3px solid red;text-align:center;margin:0px;color:rgb(0,155,255);width:1350px;background-color:red;">NEWSROOM</h1>
+<table style="width:1350px;border-collapse:collapse;">
+<tr style="text-align:center;background-color:darkcyne;" class="h">
+<td><a href="home.jsp" style="text-decoration:none;font-size:120%;">HOME</a></td>
+<td><a href="profile.jsp" style="text-decoration:none;font-size:120%;">PROFILE</a></td>
+<td><a href="write-news.jsp" style="text-decoration:none;font-size:120%;">WRITE NEWS</a></td>
+<td><a href="requestnews.jsp" style="text-decoration:none;font-size:120%;">REQUESTED NEWS</a></td>
+<td><a href="approved.jsp" style="text-decoration:none;font-size:120%;">APPROVED NEWS</a></td>
+</tr>
+</table>
+<div style="border:2px solid red;margin:20px 500px;background-color:#dddddd;width:410px;">
+<% 
+String na=(String)session.getAttribute("name");
+Class.forName("oracle.jdbc.driver.OracleDriver");
+Connection c=DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe","RAJARSHI","123");
+Statement st=c.createStatement();
+ResultSet rs=st.executeQuery("select * from MEMBER1 where NAME='"+na+"'");
+if(rs.next()){
+%>
+<table>
+<tr>
+<td>
+<img src="<%=rs.getString(4)%>" width="100px" height="100px">
+</td>
+<td style="background-color:#dddddd;">
+<h1 style="text-transform:uppercase;font-size:180%;">Name:<%=rs.getString(1)%></h1>
+<%=rs.getString(8)%>,<%=rs.getString(7)%>,<%=rs.getString(6)%></h1>
+</td>
+</tr>
+<tr>
+<td>
+</td>
+</tr>
+</table>
+<h2>Adress:<%=rs.getString(5)%></h2>
+
+<%
+int t=0;
+String n="yes";
+Statement st1=c.createStatement();
+ResultSet rs1=st1.executeQuery("select * from PAPER1 where PUBLISHED='"+n+"' and PUBLISHER='"+na+"'");
+while(rs1.next())
+{
+	t++;
+}%>
+<h2>Email:<%=rs.getString(2)%></h2>
+<h2>Total No Of Published News: <%=t%>.</h2>
+<%
+ t=0;
+ n="no";
+ st1=c.createStatement();
+ rs1=st1.executeQuery("select * from PAPER1 where PUBLISHED='"+n+"' and PUBLISHER='"+na+"'");
+while(rs1.next())
+{
+	t++;
+}
+String np=rs.getString(9).toUpperCase();
+%>
+<h2>Total No Of Request News: <%=t%></h2>
+<h2>Best Newspaper: <%=np%>.</h2>
+<h2>Political View: <%=rs.getString(10) %></h2>
+<%} %>
+</div>
+<form action="home.jsp" method="post" style="text-align:center;border:0px solid red;width:100px;margin:0px 620px; ">
+<input type="submit" value="GO TO HOME">
+</form>
+</body>
+</html>

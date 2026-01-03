@@ -1,0 +1,98 @@
+{% extends 'basetemplateBlog.html' %}
+
+{% block header %}
+
+<table style="width:100%;background-color:#f7f7f7">
+<tr>
+<td style="width:20%;text-align:center;">
+    <hr>
+TRENDING BLOGS
+    <hr>
+    {% for news  in trendingBlogList[:6] %}
+        <span><a style="color:#901bb0;text-decoration:underline;cursor: pointer;" onclick="comment('{{ news[0][1:-1] }}t','{{ news[2][1:-1] }}','{{ news[3][1:-1] }}','{{ news[12][1:-1] }}','{{ news[1][1:-1] }}','{{ news[13][1:-1] }}','{{ news[6][1:-1] }}','{{ news[14][1:-1] }}','{{ news[7][1:-1] }}','{{ news[8][1:-1] }}','{{ news[9][1:-1] }}','{{ news[11][1:-1] }}')">{{ news[2][1:-1][:70] }}</a></span><br><br>
+    {% endfor %}
+    <hr>
+</td>
+
+
+
+<td style="width:100%;text-align:center;display:block;" id="middle">
+<div style="overflow:scroll;border-left:3px solid Purple;min-height:586px;max-height:586px;">
+
+<!-- who,when,title,link,imagepath,view,likes,comments,-->
+
+{% if bloglist|length!=0 %}
+  {% for news  in bloglist[:5] %}
+    {% if news[12]!='Situation' %}
+        <table style="width:100%;"><tr><td style="border:2px solid black;"><p style="text-align:center;"><span style="font-size: 22px;color:blue;">{{ news[1] }}</span> blogged this on <span style="font-size: 20px;color:blue;">{{ news[13] }}</span>'s news on <span style="font-size: 20px;color:blue;">{{ news[6] }}</span></p>
+            <p style="font-size: 20px;text-decoration: underline;">{{news[2]}}</p>
+        <p style="font-size: 18px;">{{news[3][:100]}}...</p>
+            <img src= "{{ news[12] }}" width="300px" height="250px" style="border:0px solid red;margin:10px 200px;"><br>
+        <a style="font-size: 20px;" target='_blank' href="{{news[14]}}">Read News Here - {{ news[11] }}</a>
+    {% else %}
+        <table style="width:100%;text-align:center;"><tr><td style="border:2px solid black;" width="300px" height="200px"><p style="text-align:center;"><span style="font-size: 22px;color:blue;">{{ news[1] }}</span> blogged this on <span style="font-size: 20px;color:blue;">{{ news[13] }}</span>'s post on <span style="font-size: 20px;color:blue;">{{ news[6] }}</span></p>
+            <p style="font-size: 20px;">{{news[2]}}</p>
+            <p style="font-size: 18px;">{{news[3][:100]}}...</p>
+            <h3><hr><span style="font-size: 20px;color:blue;">{{ news[13] }}</span>'s POST-<br>{{ news[11] }}</h3>
+    {% endif %}
+            <br><hr>
+    {% if session.username in news[7].split('@#@')  %}
+            <span onclick="likef('d','{{ news[0] }}f','{{ news[1] }}')"><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="{{ news[0] }}fl">{{ news[7].split("@#@")|length - 2 }}</span><a style="color:red;cursor: pointer;" id="{{ news[0] }}ft">LIKED</a></span>
+	        <span style="border:0px solid red;margin:0px 10px 10px 90px;">{{ news[8].split("@#@")|length - 2 }}</span><a style="color:blue;cursor: pointer;" onclick="comment('{{ news[0] }}d','{{ news[2] }}','{{ news[3] }}','{{ news[12] }}','{{ news[1] }}','{{ news[13] }}','{{ news[6] }}','{{ news[14] }}','{{ news[7] }}','{{ news[8] }}','{{ news[9] }}','{{ news[11] }}')">COMMENTS</a>
+    {% else %}
+            <span onclick="likef('l','{{ news[0] }}f','{{ news[1] }}')"><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="{{ news[0] }}fl">{{ news[7].split("@#@")|length - 2 }}</span><a style="color:blue;cursor: pointer;" id="{{ news[0] }}ft">LIKE</a></span>
+	        <span style="border:0px solid red;margin:0px 10px 10px 90px;">{{ news[8].split("@#@")|length - 2 }}</span><a style="color:blue;cursor: pointer;" onclick="comment('{{ news[0] }}l','{{ news[2] }}','{{ news[3] }}','{{ news[12] }}','{{ news[1] }}','{{ news[13] }}','{{ news[6] }}','{{ news[14] }}','{{ news[7] }}','{{ news[8] }}','{{ news[9] }}','{{ news[11] }}')">COMMENTS</a>
+    {% endif %}
+	<span style="border:0px solid red;margin:0px 2px 5px 90px;">{{ news[9].split("@#@")|length - 2 }}</span><span style="color:blue;">VIEWS</span>
+        </td></tr></table>
+
+  {% endfor %}
+  <div id="batchFeed"></div>
+  <div id="more"><p style="text-align:center;color:blue;text-decoration:underline;cursor: pointer;" onclick="more('n')">More..</p></div>
+{% else %}
+	<h2 style="text-align:center;">No BLOG Found!</h2>
+{% endif %}
+        </div>
+
+</td>
+
+
+
+<td style="width:100%;text-align:center;display:none;" id="middlea">
+<div style="overflow:scroll;border-left:3px solid Purple;min-height:562px;max-height:572px;" id="middlec">
+<hr>
+</div>
+</td>
+
+
+
+
+
+
+
+<td style="width:20%;border:0px solid red;text-align:center;">
+<table>
+<tr><td style="text-align:center;">
+SEARCH BLOG:</td><td><textarea id="search1" type="text" name="search" width="100%" placeholder="search multiple item with comma"></textarea></td><td>
+</td></tr>
+<tr  style="text-align:center;"><td colspan="3">
+<input type="submit" onclick="search()" value="Search">
+</td></tr>
+</table>
+    <br><hr>
+    BLOG YOU MAY LIKE
+    <hr>
+    <div id="personal1" ></div><hr>
+
+    <br><br>
+<form action="/logout" method="get" >
+<input type="submit" value="LOGOUT" style="text-align:center;">
+</form>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>
+{% endblock header %}

@@ -1,0 +1,26 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+
+<h1 style="border-bottom:3px solid red;text-align:center;margin:0px;color:purple;width:1350px;background-color:red;">NEWSROOM</h1>
+<h1 style="text-align:center;">login to enter in your account</h1>
+<form action="/login" method="post">
+<table style="border:3px solid black;margin:200px 500px 20px 550px;padding:20px;font-size:120%;"><tr><td >
+email:</td><td><input type="text" name="username"></td></tr><tr><td>
+password:</td><td><input type="password" name="password"></td></tr><tr><td colspan="2">
+<input type="submit" value="login" style="border:1px solid black;width:230px;"></td></tr>
+</table>
+</form>
+
+{% if "msg" in session %}
+    <h4 style="text-align:center;"><i>{{session.pop("msg")}}</i></h4>
+{% endif %}
+<form action="/signup" method="get">
+<input type="submit" value="Not A Member? Signup" style="border:2px solid black;margin:10px 625px;">
+</form>
+</body>
+</html>

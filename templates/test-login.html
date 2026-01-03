@@ -1,0 +1,53 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+    <%@page import="java.sql.*,java.io.*" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<%
+try{
+	ServletContext context=request.getServletContext();
+String email=request.getParameter("email");
+String password=request.getParameter("password");
+Class.forName("oracle.jdbc.driver.OracleDriver");
+ Connection c=DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe","RAJARSHI","123");
+ session.setAttribute("email", email);
+ session.setAttribute("t",0);
+ if(email.equals("email")&&password.equals("password")){
+	 response.sendRedirect("admin.jsp");
+ }
+int d=0;//change id values.
+Statement st=c.createStatement();
+ ResultSet rs=st.executeQuery("select * from MEMBER1 where EMAIL='"+email+"' and PASSWORD='"+password+"'");
+ //PreparedStatement pst=c.prepareStatement("update ID set ID=?");
+// pst.setInt(1,d);// pst.executeUpdate();
+ if(rs.next()){
+	 Statement st1=c.createStatement();
+	 ResultSet rs1=st1.executeQuery("select * from ID");
+	 if(rs1.next()){
+      d=rs1.getInt(1);
+	 }
+     context.setAttribute("d", d);
+		session.setAttribute("name", rs.getString(1));
+		session.setAttribute("country",rs.getString(6));
+		session.setAttribute("state",rs.getString(7));
+		session.setAttribute("city",rs.getString(8));
+		session.setAttribute("c1",rs.getString(6));
+		session.setAttribute("s1",rs.getString(7));
+		session.setAttribute("cy1",rs.getString(8));
+		session.setAttribute("domain",0);
+	 response.sendRedirect("home.jsp");
+ }
+ else{
+	 out.print("not have an account");
+ }
+}catch(Exception e){
+	out.print(e);
+}
+%>
+</body>
+</html>

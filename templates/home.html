@@ -1,0 +1,107 @@
+{% extends 'basetemplate.html' %}
+
+{% block header %}
+
+<table style="width:100%;background-color:#f7f7f7">
+<tr>
+<td style="width:20%;text-align:center;">
+    <hr>
+TRENDING NEWS
+    <hr>
+    {% for news  in trendingList[:6] %}
+        <span><a style="color:#901bb0;text-decoration:underline;cursor: pointer;" onclick="comment('{{ news[0][1:-1] }}t','{{ news[1][1:-1] }}','{{ news[2][1:-1] }}','{{ news[3][1:-1] }}','{{ news[4][1:-1] }}','{{ news[5][1:-1] }}','{{ news[6][1:-1] }}','{{ news[7][1:-1] }}','{{ news[8][1:-1] }}')">{{ news[1][1:-1][:70] }}</a></span><br><br>
+    {% endfor %}
+    <hr>
+</td>
+
+
+
+<td style="width:100%;text-align:center;display:block;" id="middle">
+<div style="overflow:scroll;border-left:3px solid Purple;min-height:582px;max-height:582px;">
+<table style="border-collapse:collapse;">
+<tr>
+<td style="width:10%;">
+<img src="static/{{session.dp_name}}" width="60px" height="60px" style="border-radius: 50%;border:2px solid red;margin:5px 0px 0px 15px;padding:0px;">
+</td>
+<td style="width:83%;">
+<textarea style="border:2px solid blue;width:100%;height:60px;" id="situation" placeholder="Share What's Happening Around You(50 words).."></textarea>
+</td>
+<td style="padding:2px;text-align:center;height:50px"><input type="submit" value="SHARE" onclick="WriteSituation()" style="border:3px solid blue;padding:2px;text-align:center;height:67px;background-color:#3530db99;"></td>
+</tr>
+</table>
+<hr style="color: aquamarine;"/>
+<!-- who,when,title,link,imagepath,view,likes,comments,-->
+
+{% if newslist|length!=0 %}
+  {% for news  in newslist[:10] %}
+    {% if news[5]!='Situation' %}
+        <table style="width:100%;"><tr><td style="border:2px solid black;"><p style="text-align:center;"><span style="font-size: 20px;color:blue;">{{ news[3] }}</span> published this on <span style="font-size: 18px;color:blue;">{{ news[4] }}</span></p>
+        <img src= "{{ news[2] }}" width="300px" height="250px" style="border:0px solid red;margin:10px 200px;"><br>
+        <a  style="font-size: 20px;" target='_blank' href="{{news[5]}}">{{ news[1] }}</a>
+    {% else %}
+        <table style="width:100%;text-align:center;"><tr><td style="border:2px solid black;" width="300px" height="200px"><p style="text-align:center;"><span style="font-size: 20px;;color:blue;">{{ news[3] }}</span> Shared this on <span style="font-size: 18px;color:blue;">{{ news[4] }}</span></p>
+            <h3>{{ news[1] }}</h3>
+    {% endif %}
+            <br><hr>
+    {% if session.username in news[6].split('@#@')  %}
+            <span onclick="likef('d','{{ news[0] }}f','{{ news[1] }}')"><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="{{ news[0] }}fl">{{ news[6].split("@#@")|length - 2 }}</span><a style="color:red;cursor: pointer;" id="{{ news[0] }}ft">LIKED</a></span>
+	        <span style="border:0px solid red;margin:0px 10px 10px 90px;">{{ news[7].split("@#@")|length - 2 }}</span><a style="color:blue;cursor: pointer;" onclick="comment('{{ news[0] }}f','{{ news[1] }}','{{ news[2] }}','{{ news[3] }}','{{ news[4] }}','{{ news[5] }}','{{ news[6] }}','{{ news[7] }}','{{ news[8] }}')">COMMENTS</a>
+    {% else %}
+            <span onclick="likef('l','{{ news[0] }}f','{{ news[1] }}')"><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="{{ news[0] }}fl">{{ news[6].split("@#@")|length - 2 }}</span><a style="color:blue;cursor: pointer;" id="{{ news[0] }}ft">LIKE</a></span>
+	        <span style="border:0px solid red;margin:0px 10px 10px 90px;">{{ news[7].split("@#@")|length - 2 }}</span><a style="color:blue;cursor: pointer;" onclick="comment('{{ news[0] }}f','{{ news[1] }}','{{ news[2] }}','{{ news[3] }}','{{ news[4] }}','{{ news[5] }}','{{ news[6] }}','{{ news[7] }}','{{ news[8] }}')">COMMENTS</a>
+    {% endif %}
+            <span onclick="WriteBlog('{{ news[0] }}','{{ news[1] }}','{{ session.username }}')" style="border:0px solid red;margin:0px 2px 5px 90px;color:blue;cursor: pointer;">WRITE BLOG</span>
+
+	<span style="border:0px solid red;margin:0px 2px 5px 90px;">{{ news[8].split("@#@")|length - 2 }}</span><span style="color:blue;">VIEWS</span>
+        </td></tr></table>
+
+  {% endfor %}
+  <div id="batchFeed"></div>
+  <div id="more"><p style="text-align:center;color:blue;text-decoration:underline;cursor: pointer;" onclick="more('n')">More..</p></div>
+{% else %}
+	<h2 style="text-align:center;">No News Found!</h2>
+{% endif %}
+        </div>
+
+</td>
+
+
+
+<td style="width:100%;text-align:center;display:none;" id="middlea">
+<div style="overflow:scroll;border-left:3px solid Purple;;min-height:582px;max-height:582px;" id="middlec">
+<hr>
+</div>
+</td>
+
+
+
+
+
+
+
+<td style="width:20%;border:0px solid red;text-align:center;">
+<table>
+<tr><td style="text-align:center;">
+SEARCH NEWS:</td><td><textarea id="search1" type="text" name="search" width="100%" placeholder="search multiple item with comma"></textarea></td><td>
+</td></tr>
+<tr  style="text-align:center;"><td colspan="3">
+<input type="submit" onclick="search()" value="Search">
+</td></tr>
+</table>
+    <br><hr>
+    NEWS YOU MAY LIKE
+    <hr>
+    <div id="personal" ></div><hr>
+
+    <br><br>
+<form action="/logout" method="get" >
+<input type="submit" value="LOGOUT" style="text-align:center;">
+</form>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>
+{% endblock header %}

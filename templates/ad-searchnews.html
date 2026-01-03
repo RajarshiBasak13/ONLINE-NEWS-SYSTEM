@@ -1,0 +1,88 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<h1 style="border-bottom:3px solid red;text-align:center;margin:0px;color:purple;width:1350px;background-color:red;">NEWSROOM</h1>
+<h1 style="text-align:center;">SEARCH NEWS</h1><hr style="align:center;width:500px;">
+<form action="searched-news.jsp" method="post">
+<table style="width:500px;border:0px solid red;margin:100px 460px 20px 460px;">
+<tr>
+<td style="text-align:center;">PAPER NAME:</td>
+<td>
+<select name="pname">
+<option VALUE="anandabazar">
+ANANDABAZAR-PATRIKA
+</option>
+<option VALUE="bortoman">
+BORTOMAN
+</option>
+<option VALUE="eisomoe">
+EI SOMOE
+</option>
+<option VALUE="protidin">
+PROTIDIN
+</option>
+<option VALUE=" the times of india">
+THE TIMES OF INDIA
+</option>
+<option VALUE="statesman">
+STATESMAN
+</option>
+<option VALUE="the hindu">
+THE HINDU
+</option></select>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">DATE OF PUBLISH:</td>
+<td><input type="text" name="dates"></td>
+</tr>
+<tr>
+<td style="text-align:center;">TIME OF PUBLISH:</td>
+<td><input type="text" name="time"></td>
+</tr>
+<tr>
+<td style="text-align:center;">PUBLISHER NAME:</td>
+<td><input type="text" name="publisher"></td>
+</tr>
+<tr>
+<td style="text-align:center;">GENRE:</td>
+<td>
+<select name="genre">
+<option VALUE="politics">
+POLITICS
+</option>
+<option VALUE="economics">
+ECONOMICS
+</option>
+<option VALUE="sports">
+SPORTS
+</option>
+<option VALUE="technology">
+TECHNOLOGY
+</option>
+<option VALUE="industry">
+INDUSTRY
+</option>
+<option VALUE="education">
+EDUCATION
+</option>
+<option VALUE="agriculture">
+AGRICULTURE
+</select>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="text-align:center;"><br><input type="submit" value="search"></td>
+</tr>
+</table>
+</form>
+<form action="admin.jsp" method="post">
+<input type="submit" value="back" style="border:1px solid black;margin:10px 600px;">
+</form>
+
+</body>
+</html>

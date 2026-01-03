@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+    <title>Insert title here</title>
+<style>
+body{
+background-color:white;
+margin:0px;
+}
+table tr td a:link{
+color:#cc1212;
+}
+table tr td a:visited{
+color:#cc1212;
+}
+
+.h{
+width:33%;
+background-color:#b1bdb2;
+}
+</style>
+</head>
+
+<body>
+<h1 style="text-align:center;margin:0px;color:rgb(151, 85, 91);width:100%;background-color:#e8e8e8;">NEWSROOM</h1>
+<table style="width:100%;border-collapse:collapse;">
+<tr style="text-align:center;background-color:#b1bdb2;" >
+<td class="h"><a href="/home" style="text-decoration:none;font-size:120%;">NEWS</a></td>
+<td class="h"><a href="/blog" style="text-decoration:none;font-size:120%;">BLOGS</a></td>
+<td class="h"><a href="/about" style="background-color:#f7f7f7;text-decoration:none;font-size:120%;">ABOUT</a></td>
+</tr>
+</table>
+<p style="font-size: 20px;" ><b>NEWSROOM</b> :-<br>
+NEWSROOM is a webapp for Reading latest news, express themselves by react,comment and blogging on that news.<br>
+What we can do here?<br>
+1)Here we can enjoy trending news<br>
+2)search news and read personalized news<br>
+3)We can blog on a news and express our view.<br>
+4)On our blog People can express themselves.<br>
+5)We can read other people's blogs and react on their view.<br>
+6)Most popular blogs will be shown in trending section<br>
+<br>
+<b>Architecture</b>:-<br>
+Technology :- *) PYTHON(back-end) *)SQLITE(db) *) FLASK(framework) *)HEROKU(deployment) *)HTML,CSS,JAVASCRIPT(front-end)<br><br>
+DataBases:- I have used 3 sqlite db<br>
+	1)USERS.db - This db stores all users info, which is used during login and choosing personalized news(Got data from users)<br>
+	2)NEWS.db  - This db stores all news which is being fetch in every 1 min from "https://news.google.com/rss/search?q=*&hl=en-IN&gl=IN&ceid=IN:en"<br>
+	3)BLOG.db  - This db stores all blogs,expressed by users.<br>
+In every 1 min,Using python,It web scrap news and all its details from google and stores in news.db.<br>
+
+<br>
+<b>About Me</b>:-<br>
+Hello,I am Rajarshi Basak,an tech enthusiast,Currently working in a MNC.<br>Hope you have Enjoyed the product.If You have any suggestion or want to contribute please contact me in (basakrajarshi.rb@gmail.com)
+
+
+</p>
+</body>
+</html>
+

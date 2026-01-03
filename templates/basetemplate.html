@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+<script>
+var NewsCount = 10;
+var SearchCount = 0;
+var newsli = {{newslist | tojson}};
+var trendingLi = {{trendingList | tojson}};
+var searchLi = [] ;
+
+function personal(country){
+    innHtml = ``;
+    count = 0;
+    console.log(trendingLi.length );
+    country = country.toLowerCase();
+    for (var i=0;i< trendingLi.length ;i++){
+            var headline = trendingLi[i][1].toLowerCase();
+            var imageLink = trendingLi[i][2].toLowerCase();
+            if(headline.includes(country) || imageLink.includes(country) ){
+                count += 1;
+                innHtml += `<span><a style="color:#901bb0;text-decoration:underline;cursor: pointer;" onclick="comment('`+ trendingLi[i][0].substring(1,trendingLi[i][0].length-1) +`p','`+ trendingLi[i][1].substring(1,trendingLi[i][1].length-1) +`','`+ trendingLi[i][2].substring(1,trendingLi[i][2].length-1) +`','`+ trendingLi[i][3].substring(1,trendingLi[i][3].length-1) +`','`+ trendingLi[i][4].substring(1,trendingLi[i][4].length-1) +`','`+ trendingLi[i][5].substring(1,trendingLi[i][5].length-1) +`','`+ trendingLi[i][6].substring(1,trendingLi[i][6].length-1) +`','`+ trendingLi[i][7].substring(1,trendingLi[i][7].length-1) +`','`+ trendingLi[i][8].substring(1,trendingLi[i][8].length-1) +`')"> `+ trendingLi[i][1].substring(1,trendingLi[i][1].length-1).substring(0,50) +` </a></span><br><br>`
+            }
+            if( count >= 5){
+                break;
+            }
+    }
+       document.getElementById("personal").innerHTML = innHtml;
+
+}
+
+
+function search(){
+    document.getElementById("middlec").innerHTML = '';
+    SearchCount = 0;
+    searchLi = [];
+   document.getElementById("middle").style.display = "none";
+   document.getElementById("middlea").style.display = "block";
+   searched = document.getElementById("search1").value;
+   console.log(searched,newsli.length);
+   innHtml = '<p style="text-align:center;text-decoration:underline;color:blue;cursor: pointer;display:inline;" id="home1">Home Page</p><p>You have searched for - <i>'+searched+'</i></p>';
+   searchLi1 = searched.split(",");
+   for(var j =0;j<searchLi1.length;j++){
+       word = searchLi1[j].toLowerCase();
+       for (var i=0;i< newsli.length ;i++){
+            //console.log(newsli[i][1],newsli[i][5])
+            var headline = newsli[i][1].toLowerCase();
+            var imageLink = newsli[i][5].toLowerCase();
+            if(headline.includes(word) || imageLink.includes(word) ){
+                searchLi.push(newsli[i]);
+            }
+       }
+   }
+   console.log(searchLi,SearchCount);
+    if(searchLi.length == 0){
+        innHtml += '<hr><p> No News Found !! </p> '
+    }
+    else{
+        for (var i = SearchCount; i < Math.min(SearchCount+10,searchLi.length); i++) {
+            news = searchLi[i];
+            console.log(news);
+            if (news[5]!='Situation') {
+                innHtml += `<table style="width:100%;"><tr><td style="border:2px solid black;"><p style="text-align:center;"><span style="font-size: 20px;color:blue;">`+ news[3] +`</span> published this on <span style="font-size: 18px;color:blue;">`+ news[4] +`</span></p>
+                <img src= "`+ news[2] +`" width="300px" height="250px" style="border:0px solid red;margin:10px 200px;"><br>
+                <a style="font-size: 20px;" target='_blank' href="`+news[5]+`">`+ news[1] +`</a>`
+            }
+            else {
+                 innHtml += `<table style="width:100%;text-align:center;"><tr><td style="border:2px solid black;" width="300px" height="200px"><p style="text-align:center;"><span style="font-size: 20px;color:blue;">`+ news[3] +`</span> Shared this on <span style="font-size: 18px;color:blue;">`+ news[4] +`</span></p>
+                    <h3>`+ news[1] +`</h3>`
+            }
+                    innHtml += `<br><hr>`
+            if ( news[6].split('@#@').includes('{{session.username}}') ) {
+                    innHtml += `<span onclick="likef('d','`+ news[0] +`s','`+ news[1] +`')"><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="`+ news[0] +`sl">`+ (news[6].split("@#@").length - 2).toString() +`</span><a style="color:red;cursor: pointer;" id="`+ news[0] +`st">LIKED</a></span>`
+                    innHtml += `<span style="border:0px solid red;margin:0px 10px 10px 90px;">`+ (news[7].split("@#@").length - 2).toString() +`</span><a style="color:blue;cursor: pointer;" onclick="comment('`+ news[0] +`s','`+ news[1] +`','`+ news[2] +`','`+ news[3] +`','`+ news[4] +`','`+ news[5] +`','`+ news[6] +`','`+ news[7] +`','`+ news[8] +`')">COMMENTS</a>`
+            }
+            else {
+                    innHtml += `<span onclick="likef('l','`+ news[0] +`s','`+ news[1] +`')"><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="`+ news[0] +`sl">`+ (news[6].split("@#@").length - 2).toString() +`</span><a style="color:blue;cursor: pointer;" id="`+ news[0] +`st">LIKE</a></span>`
+                    innHtml += `<span style="border:0px solid red;margin:0px 10px 10px 90px;">`+ (news[7].split("@#@").length - 2).toString() +`</span><a style="color:blue;cursor: pointer;" onclick="comment('`+ news[0] +`s','`+ news[1] +`','`+ news[2] +`','`+ news[3] +`','`+ news[4] +`','`+ news[5] +`','`+ news[6] +`','`+ news[7] +`','`+ news[8] +`')">COMMENTS</a>`
+            }
+            innHtml += `<span onclick="WriteBlog('`+ news[0] +`','`+ news[1] +`','{{ session.username }}')" style="border:0px solid red;margin:0px 2px 5px 90px;color:blue;cursor: pointer;">WRITE BLOG</span>`
+            innHtml += `<span style="border:0px solid red;margin:0px 2px 5px 90px;">`+ (news[8].split("@#@").length - 2).toString() +`</span><span style="color:blue;">VIEWS</span>`
+            innHtml += `   </td></tr></table>`
+
+          }
+            innHtml += `<div id="batchFeedS"></div>`
+            innHtml += `<div id="more"><p style="text-align:center;color:blue;text-decoration:underline;cursor: pointer;" onclick="more('sn')">More..</p></div>`
+
+      }
+      document.getElementById("middlec").innerHTML = "";
+   document.getElementById("middlec").innerHTML = innHtml;
+   SearchCount += 10;
+   document.getElementById("home1").onclick = function func(){home()};
+}
+
+function likef(mode,a,b) {
+    console.log("LIKE",a,document.getElementById(a+"l").innerText);
+    if(document.getElementById(a+"t").innerText ==  "LIKE"){
+        document.getElementById(a+"l").innerText =  parseInt(document.getElementById(a+"l").innerText)+1 ;
+        document.getElementById(a+"t").innerText =  "LIKED" ;
+        document.getElementById(a+"t").style.color = "red"
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/like", true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.send(JSON.stringify({
+            "user": "{{session.username}}",
+            "id": a,
+            "mode": "LIKE"
+        }));
+    }
+    else{
+        document.getElementById(a+"l").innerText =  parseInt(document.getElementById(a+"l").innerText)-1 ;
+        document.getElementById(a+"t").innerText =  "LIKE" ;
+        document.getElementById(a+"t").style.color = "blue"
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/like", true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.send(JSON.stringify({
+            "user": "{{session.username}}",
+            "id": a,
+            "mode": "DISLIKE"
+        }));
+    }
+}
+
+function more(mode){
+    console.log("more...");
+    console.log( newsli )
+    var li;
+    if(mode == "n"){
+        li = newsli;
+        Count = NewsCount;
+    }
+    if(mode == "sn"){
+        li = searchLi;
+        console.log(searchLi);
+        Count = SearchCount;
+    }
+    console.log(mode,li);
+    const div = document.createElement("div");
+    innHtml = ``;
+    console.log(Count);
+  for (var i = Count; i < Math.min(Count+10,li.length-1); i++) {
+    news = li[i];
+    if (news[5]!='Situation') {
+        innHtml += `<table style="width:100%;"><tr><td style="border:2px solid black;"><p style="text-align:center;"><span style="font-size: 20px;color:blue;">`+ news[3] +`</span> published this on <span style="font-size: 18px;color:blue;">`+ news[4] +`</span></p>
+        <img src= "`+ news[2] +`" width="300px" height="250px" style="border:0px solid red;margin:10px 200px;"><br>
+        <a style="font-size: 20px;" target='_blank' href="`+news[5]+`">`+ news[1] +`</a>`
+    }
+    else {
+         innHtml += `<table style="width:100%;text-align:center;"><tr><td style="border:2px solid black;" width="300px" height="200px"><p style="text-align:center;"><span style="font-size: 20px;color:blue;">`+ news[3] +`</span> Shared this on <span style="font-size: 18px;color:blue;">`+ news[4] +`</span></p>
+            <h3>`+ news[1] +`</h3>`
+    }
+            innHtml += `<br><hr>`
+    if ( news[6].split('@#@').includes('{{session.username}}') ) {
+            innHtml += `<span onclick="likef('d','`+ news[0] +`f','`+ news[1] +`')"><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="`+ news[0] +`fl">`+ (news[6].split("@#@").length - 2).toString() +`</span><a style="color:red;cursor: pointer;" id="`+ news[0] +`ft">LIKED</a></span>`
+	        innHtml += `<span style="border:0px solid red;margin:0px 10px 10px 90px;">`+ (news[7].split("@#@").length - 2).toString() +`</span><a style="color:blue;cursor: pointer;" onclick="comment('`+ news[0] +`f','`+ news[1] +`','`+ news[2] +`','`+ news[3] +`','`+ news[4] +`','`+ news[5] +`','`+ news[6] +`','`+ news[7] +`','`+ news[8] +`')">COMMENTS</a>`
+    }
+    else {
+            innHtml += `<span onclick="likef('l','`+ news[0] +`f','`+ news[1] +`')"><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="`+ news[0] +`fl">`+ (news[6].split("@#@").length - 2).toString() +`</span><a style="color:blue;cursor: pointer;" id="`+ news[0] +`ft">LIKE</a></span>`
+	        innHtml += `<span style="border:0px solid red;margin:0px 10px 10px 90px;">`+ (news[7].split("@#@").length - 2).toString() +`</span><a style="color:blue;cursor: pointer;" onclick="comment('`+ news[0] +`f','`+ news[1] +`','`+ news[2] +`','`+ news[3] +`','`+ news[4] +`','`+ news[5] +`','`+ news[6] +`','`+ news[7] +`','`+ news[8] +`')">COMMENTS</a>`
+    }
+    innHtml += `<span onclick="WriteBlog('`+ news[0] +`','`+ news[1] +`','{{ session.username }}')" style="border:0px solid red;margin:0px 2px 5px 90px;color:blue;cursor: pointer;">WRITE BLOG</span>`
+
+	innHtml += `<span style="border:0px solid red;margin:0px 2px 5px 90px;">`+ (news[8].split("@#@").length - 2).toString() +`</span><span style="color:blue;">VIEWS</span>`
+     innHtml += `   </td></tr></table>`
+
+  }
+    Count += 10;
+    console.log(innHtml)
+
+    div.innerHTML = innHtml;
+    if(mode == "n"){
+        NewsCount = Count;
+        document.getElementById("batchFeed").appendChild(div);
+    }
+    if(mode == "sn"){
+        SearchCount = Count;
+        document.getElementById("batchFeedS").appendChild(div);
+    }
+
+}
+
+
+function PostBlog(newsid){
+        headline = document.getElementById("blog_headline").value.replaceAll("'", '').replaceAll('"', '');
+        content = document.getElementById("blog_content").value.replaceAll("'", '').replaceAll('"', '');
+        tags = document.getElementById("blog_tags").value.replaceAll("'", '').replaceAll('"', '');
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/writeBlog", true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.send(JSON.stringify({
+            "headline": headline,
+            "content": content,
+            "tags": tags,
+            "newsid": newsid
+        }));
+        home();
+}
+
+
+
+
+
+
+
+function WriteComment(id){
+        comment = document.getElementById("comment").value;
+        document.getElementById("comment").value = "";
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/comment", true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.send(JSON.stringify({
+            "id": id,
+            "comment": comment
+        }));
+        cont = `<table style="width:100%;border-collapse:collapse;border:1px solid blue;height:60px;">`;
+        cont += `<tr>
+        <td>
+        <div style="font-size:25px;text-align:left;border:0px solid red;color:indigo;">`+'{{session.username}}'+`<span style="font-size:15px;">   says..</span></div>
+<div style="font-size:20px;text-align:left;color:black;">`+comment+`</div>
+        </td>
+        </tr>`
+        cont += `</table>`
+        console.log(cont);
+        document.getElementById("newComment").innerHTML = cont;
+}
+
+
+function home(){
+   document.getElementById("middlec").innerHTML =""
+   document.getElementById("middle").style.display = "block";
+   document.getElementById("middlea").style.display = "none";
+   NewsCount = 10;
+   SearchCount = 0;
+}
+
+function WriteBlog(newsid,headline,user){
+   document.getElementById("middle").style.display = "none";
+   document.getElementById("middlea").style.display = "block";
+   document.getElementById("middlec").innerHTML = '';
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/view", true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.send(JSON.stringify({
+        "id": newsid,
+    }));
+   id1 = newsid;
+   id = newsid.substring(0,newsid.length-1)
+   innHtml = '<p style="text-align:center;text-decoration:underline;color:blue;cursor: pointer;display:inline;" id="home1">Home Page</p><h4>Write down your thoughts on - <i style="text-decoration:underline;">'+headline+'</i></h4>';
+   console.log(newsid,headline,user);
+    innHtml += '<table style="width:100%;border:0px solid black;">'
+    innHtml += '<tr><td style="width:23%;text-align:center;"><p>HEADLINE : </p></td><td> <textarea style="border:2px solid blue;width:95%;height:35px;" id="blog_headline" placeholder="enter Headline..."></textarea></td></tr>'
+    innHtml += '<tr><td style="width:23%;text-align:center;"><p>CONTENT : </p></td><td> <textarea style="border:2px solid blue;width:95%;height:100px;" id="blog_content" placeholder="Share your thoughts...(300 words).."></textarea></td></tr>'
+    innHtml += '<tr><td style="width:23%;text-align:center;"><p>TAGS : </p> </td><td><textarea style="border:2px solid blue;width:95%;height:35px;" id="blog_tags" placeholder="Enter as many tags comma seperated..."></textarea></td></tr>'
+    innHtml += '<tr><td colspan="2"><input type="submit" onclick="PostBlog(`'+newsid+'`)" value="POST BLOG"></td></tr></table>'
+
+
+
+    document.getElementById("middlec").innerHTML = innHtml;
+    document.getElementById("home1").onclick = function func(){home()};
+
+
+   }
+
+
+
+function comment(id,headline,img,user,date,newslink,like,comment,view){
+   id1 = id;
+   id = id.substring(0,id.length-1)
+   console.log(id1,id);
+   document.getElementById("middle").style.display = "none";
+   document.getElementById("middlea").style.display = "block";
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/view", true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.send(JSON.stringify({
+        "id": id,
+    }));
+   innHtml = ``;
+    if( img != "Situation" ){
+            innHtml += `<p style="text-align:center;text-decoration:underline;color:blue;cursor: pointer;display:inline;" id="home1">Home Page</p><table style="width:100%;"><tr><td style="border:2px solid black;" min-width="300px" height="200px" colspan="2"><p style="text-align:center;"><span style="font-size: 20px;color:blue;">`+user+`</span> published this on <span style="font-size: 18px;color:blue;">`+date+`</span></p>
+            <img src= "`+img+`" width="300px" height="250px" style="border:0px solid red;margin:10px 200px;">
+            <br><a style="font-size: 20px;" target='_blank' href="`+newslink+`">`+headline+`</a>`;
+    }
+    else{
+            innHtml += `<p style="text-align:center;text-decoration:underline;color:blue;cursor: pointer;display:inline;" id="home1">Home Page</p><table style="width:100%;"><tr><td style="border:2px solid black;" min-width="300px" height="200px" colspan="2"><p style="text-align:center;"><span style="font-size: 20px;color:blue;">`+user+`</span> Shared this on <span style="font-size: 18px;color:blue;">`+date+`</span></p>
+                <h3>`+headline+`</h3>`;
+    }
+    innHtml += `<br><hr>`;
+    isPrev = 0;
+    if(document.getElementById(id1+"l")!= null){
+        console.log("AAA");
+        isPrev += 1;
+        innHtml += `<span class="a" ><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="`+id+`cl">`+document.getElementById(id1+"l").innerText+`</span><a style="color:`+document.getElementById(id1+"t").style.color+`;cursor: pointer;" id="`+id+`ct">`+document.getElementById(id1+"t").innerText+`</a></span>`
+    }
+    else{
+        console.log("BBB");
+        if ( like.split('@#@').includes('{{session.username}}') ) {
+                innHtml += `<span onclick="likef('d','`+ id +`c','`+ id +`')"><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="`+ id +`cl">`+ (like.split("@#@").length - 2).toString() +`</span><a style="color:red;cursor: pointer;" id="`+ id +`ct">LIKED</a></span>`
+        }
+        else {
+                innHtml += `<span onclick="likef('l','`+ id +`c','`+ id +`')"><span style="border:0px solid black;margin:0px 10px 10px 10px;" id="`+ id +`cl">`+ (like.split("@#@").length - 2).toString() +`</span><a style="color:blue;cursor: pointer;" id="`+ id +`ct">LIKE</a></span>`
+        }
+    }
+    innHtml += `<span style="border:0px solid red;margin:0px 10px 10px 90px;">`+(comment.split("@#@").length - 2).toString() +`</span><a style="color:blue;">COMMENTS</a>
+                <span style="border:0px solid red;margin:0px 2px 5px 90px;">`+(view.split("@#@").length - 2).toString() +`</span><span style="color:blue;">VIEWS</span>
+        </td></tr>
+        <tr>
+    <td style="width:100%;">
+    <textarea style="border:2px solid blue;width:100%;height:60px;" id="comment" placeholder="Share What's Happening Around You(50 words).."></textarea>
+    </td>
+    <td style="padding:2px;text-align:center;height:50px"><input type="submit" value="COMMENT" onclick="WriteComment('`+id+`')" style="border:3px solid blue;padding:2px;text-align:center;height:67px;background-color:#3530db99;"></td>
+    </tr></table>
+    <span style="color:indigo;text-align:left;"> COMMENTS:-</span><br/>
+        `;
+    arr = comment.split("@#@");
+    arr = arr.slice(1,arr.length-1);
+    console.log("hjjj",arr);
+    innHtml += '<div id="newComment"></div>';
+    for (let i in arr){
+        console.log(i,arr[i],arr);
+        innHtml += `<table style="width:100%;border-collapse:collapse;border:1px solid blue;height:60px;">`;
+        innHtml += `<tr>
+        <td>
+        <div style="font-size:25px;text-align:left;border:0px solid red;color:indigo;">`+arr[i].split(":")[0]+`<span style="font-size:15px;">   says..</span></div>
+<div style="font-size:20px;text-align:left;color:black;">`+arr[i].split(":")[1]+`</div>
+        </td>
+        </tr>`
+        innHtml += `</table>`;
+    }
+
+    document.getElementById("middlec").innerHTML = "";
+    document.getElementById("middlec").innerHTML = innHtml;
+    if(isPrev == 1){
+	    document.getElementsByClassName("a")[0].onclick = function func(){likef('d',id+'c',headline)};
+	}
+	    document.getElementById("home1").onclick = function func(){home()};
+}
+
+
+function WriteSituation() {
+    b = document.getElementById("situation").value;
+    document.getElementById("situation").value = "";
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/situation", true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.send(JSON.stringify({
+        "HEADLINE": b
+    }));
+}
+
+</script>
+<style>
+body{
+background-color:white;
+margin:0px;
+}
+table tr td a:link{
+color:#cc1212;
+}
+table tr td a:visited{
+color:#cc1212;
+}
+
+.h{
+width:33%;
+background-color:#b1bdb2;
+}
+</style>
+</head>
+<body onload="personal('{{session.country}}');">
+<h1 style="text-align:center;margin:0px;color:rgb(151, 85, 91);width:100%;background-color:#e8e8e8;">NEWSROOM</h1>
+<table style="width:100%;border-collapse:collapse;">
+<tr style="text-align:center;background-color:red;" >
+<td class="h"><a href="/home" style="background-color:#f7f7f7;text-decoration:none;font-size:120%;">NEWS</a></td>
+<td class="h"><a href="/blog" style="text-decoration:none;font-size:120%;">BLOGS</a></td>
+<td class="h"><a href="/about" style="text-decoration:none;font-size:120%;">ABOUT</a></td>
+</tr>
+</table>
+{% block header %}
+    
+{% endblock header %}

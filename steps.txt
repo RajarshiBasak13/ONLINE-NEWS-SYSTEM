@@ -1,0 +1,10 @@
+all pip install should be in venv as it will be loaded in heroku.requirements also need to freeze in venv.
+dont forget to install gunicorn.
+waitress-serve --listen=127.0.0.1:8040 main:app
+gunicorn main:app
+14 heroku login
+15 git init
+16 git add .
+17 git commit -m "Initial Commit"
+18 heroku create firstapp-rajarshi
+19 git push heroku master

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<style>
+body{
+background-color:rgb(50,205,50);
+}
+</style>
+<body>
+<%
+response.setHeader("pragma","no-cache");
+response.setHeader("cache-control","no-store");
+response.setHeader("expires","0");
+response.setDateHeader("expires", -1);
+String s=(String)session.getAttribute("email");
+if(s!=null){
+%>
+<h1 style="text-align:center;color:rgb(255,215,0);">ALL MEMBERS' DETAILS</h1><hr style="width:700px;align:center;color:blue">
+<%  
+int t=0;
+Class.forName("oracle.jdbc.driver.OracleDriver");
+Connection c=DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe","RAJARSHI","123");
+Statement st=c.createStatement();
+ResultSet rs=st.executeQuery("select * from MEMBER1");
+%>
+<table border="2px" style="border-collapse:collapse; margin:3px 200px;">
+<%
+while(rs.next()){
+	if(t==0){t++;%>
+	<tr style="border:1px solid black;width:100px;color:red;background-color:#88aacc; text-align:center;">
+	<td>NAME</td>
+	<td>EMAIL</td>
+	<td>PASSWORD</td>
+	<td>PATH</td>
+	<td>ADRESS</td>
+	<td>COUNTRY</td>
+	<td>STATE</td>
+	<td>CITY</td>
+	<td>BEST NEWSPAPER</td>
+	<td>POLITICAL VIEW</td>
+	</tr>
+	<%}%>
+		<tr>
+		<td style="border:1px solid black;width:105px;color:white;background-color:gray;text-align:center; align:middle;"><%=rs.getString(1) %></td>
+		<td style="border:1px solid black;width:105px;color:white;background-color:violet;text-align:center; align:middle;"><%=rs.getString(2) %></td>
+		<td style="border:1px solid black;width:105px;color:white;background-color:gray;text-align:center; align:middle;"><%=rs.getString(3) %></td>
+		<td style="border:1px solid black;width:105px;color:white;background-color:violet;text-align:center; align:middle;"><%=rs.getString(4) %></td>
+		<td style="border:1px solid black;width:105px;color:white;background-color:gray;text-align:center; align:middle;"><%=rs.getString(5) %></td>
+		<td style="border:1px solid black;width:105px;color:white;background-color:violet;text-align:center; align:middle;"><%=rs.getString(6) %></td>
+		<td style="border:1px solid black;width:105px;color:white;background-color:gray;text-align:center; align:middle;"><%=rs.getString(7) %></td>
+		<td style="border:1px solid black;width:105px;color:white;background-color:violet;text-align:center; align:middle;"><%=rs.getString(8) %></td>
+		<td style="border:1px solid black;width:105px;color:white;background-color:gray;text-align:center; align:middle;"><%=rs.getString(9) %></td>
+		<td style="border:1px solid black;width:105px;color:white;background-color:violet;text-align:center; align:middle;"><%=rs.getString(10) %></td>
+		</tr>
+	<% }%>
+	</table>
+	<form action="admin.jsp" method="post" style="display:inline;margin:0px 500px;">
+<input type="submit" name="back" value="back"  style="font-size:108%;color:#34458a;margin:10px 50px;border:2px solid white;padding:8px;background-color:rgb(190,145,33);width:90px;">
+</form>
+</body>
+<%
+}else{
+	response.sendRedirect("3.admin.jsp");
+}
+%>
+</html>

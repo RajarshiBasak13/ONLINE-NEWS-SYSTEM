@@ -1,0 +1,347 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+<style>
+table tr{
+text-align:center;
+}
+table.b tr td a:link{
+color:red;
+}
+table.b tr td a:visited{
+color:red;
+}
+table.b tr td{
+border:0px solid njh;
+width:270px;
+margin:0px 20px;
+background-color:darkgrey;
+}
+</style>
+</head>
+<body style="background-color:#9999dd">
+<h1 style="border-bottom:3px solid red;text-align:center;margin:0px;color:rgb(0,155,255);width:1350px;background-color:red;">NEWSROOM</h1>
+<table style="width:1350px;border-collapse:collapse;" class="b">
+<tr style="text-align:center;">
+<td><a href="home.jsp" style="text-decoration:none;font-size:120%;">HOME</a></td>
+<td><a href="profile.jsp" style="text-decoration:none;font-size:120%;">PROFILE</a></td>
+<td><a href="write-news.jsp" style="text-decoration:none;font-size:120%;">WRITE NEWS</a></td>
+<td><a href="requestnews.jsp" style="text-decoration:none;font-size:120%;">REQUESTED NEWS</a></td>
+<td><a href="approved.jsp" style="text-decoration:none;font-size:120%;">APPROVED NEWS</a></td>
+</tr>
+</table>
+
+<h2 style="text-align:center;color:rgb(100,100,90);"> YOU CAN WRITE NEWS AND SEND THAT TO EDITOR FOR PUBLISH.</h2>
+<form action="wn" method="post" enctype="multipart/form-data">
+<table style="border:0px solid red;width:500px;margin:50px 400px;">
+
+<tr>
+<td colspan="2">WRITE NEWS<hr></td>
+</tr>
+
+<tr>
+<td>NEWS PAPER:<br></td>
+<td>
+<select name="pname">
+<option VALUE="anandabazar">
+ANANDABAZAR-PATRIKA
+</option>
+<option VALUE="bortoman">
+BORTOMAN
+</option>
+<option VALUE="eisomoe">
+EI SOMOE
+</option>
+<option VALUE="protidin">
+PROTIDIN
+</option>
+<option VALUE=" the times of india">
+THE TIMES OF INDIA
+</option>
+<option VALUE="statesman">
+STATESMAN
+</option>
+<option VALUE="the hindu">
+THE HINDU
+</option></select>
+</td>
+</tr>
+
+<tr>
+<td><br></td>
+<td><br></td>
+</tr>
+
+<tr>
+<td>HEADLINE:<br></td>
+<td><input type="text" name="headline"><br></td>
+</tr>
+
+<tr>
+<td><br></td>
+<td><br></td>
+</tr>
+
+<tr>
+<td>NEWS-CONTENT:<br></td>
+<td><textarea name="contents" placeholder="enter your news" style="border:0x solid red;width:200px;height:200px;">
+
+</textarea></td>
+</tr>
+
+<tr>
+<td><br></td>
+<td><br></td>
+</tr>
+
+<tr>
+<td>IMAGE:<br></td>
+<td><input type="file" name="image"><br></td>
+</tr>
+
+<tr>
+<td><br></td>
+<td><br></td>
+</tr>
+
+<tr>
+<td>FILE NAME:<br></td>
+<td><input type="text" name="path"><br></td>
+</tr>
+
+<tr>
+<td><br></td>
+<td><br></td>
+</tr>
+
+<tr>
+<td>COUNTRY:<br></td>
+<td>
+<select name="country">
+<option VALUE="india">
+INDIA
+</option>
+<option VALUE="bangladesh">
+BANGLADESH
+</option>
+<option VALUE="us">
+UNITED STATE
+</option>
+<option VALUE="uk">
+UNITED KINGDOM
+</option>
+<option VALUE="interna">
+INTERNATIONAL
+</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td><br></td>
+<td><br></td>
+</tr>
+
+<tr>
+<td>STATE:<br></td>
+<td>
+<select name="state">
+<option value="kashmir">
+JAMMU & KASHMIR
+</option>
+<option value="himachol">
+HIMACHAL PRADESH
+</option>
+<option value="uttoranchal">
+UTTARANCHAL
+</option>
+<option value="panjab">
+PANJAB
+</option>
+<option value="hariyana">
+HARIYANA
+</option>
+<option value="rajasthan">
+RAJASTHAN
+</option>
+<option value="uttorpradesh">
+UTTARPRADESH
+</option>
+<option value="bihar">
+BIHAR
+</option>
+<option value="west-bengal">
+WEST-BENGAL
+</option>
+<option value="sikkim">
+SIKKIM
+</option>
+<option value="assam">
+ASSAM
+</option>
+<option value="meghaloy">
+MEGHALOY
+</option>
+<option value="tripura">
+TRIPURA
+</option>
+<option value="mizoram">
+MIZORAM
+</option>
+<option value="manipur">
+MANIPUR
+</option>
+<option value="nagaland">
+NAGALAND
+</option>
+<option value="arunachal pradesh">
+ARUNACHAL-PRADESH
+</option>
+<option value="jharkhand">
+JHARKHAND
+</option>
+<option valueE="gujrat">
+GUJRAT
+</option>
+<option value="maddyapraeshh">
+UTTARPRADESH
+</option>
+<option value ="chattrishgarh">
+CHATRISHGARH
+</option>
+<option value="odisha">
+ODISHA
+</option>
+<option value="maharastra">
+MAHARASTRA
+</option>
+<option value="andhrapradesh">
+ANDHRA-PRADESH
+</option>
+<option value="karnataka">
+KARNATAKA
+</option>
+<option value="tamilnadu">
+TAMILNADU
+</option>
+<option value="kerala">
+KERALA
+</option>
+<option value="delhi">
+DELHI
+</option>
+<option value="damandiu">
+DAMANDIU
+</option>
+<option value="lakkhadwip">
+LAKKHADWIP
+</option>
+<option value="dadraonogorhavili">
+DADRA NOGOR HAVILI
+</option>
+<option value="andaman nikobord">
+ANDAMAN NIKOBOR
+</option>
+</select>
+
+</td>
+</tr>
+
+<tr>
+<td><br></td>
+<td><br></td>
+</tr>
+
+<tr>
+<td>CITY:<br></td>
+<td>
+<select name="city">
+<option value="delhi">
+DELHI
+</option>
+<option value="mumbai">
+MUMBAI
+</option>
+<option value="kolkata">
+KOLKATA
+</option>
+<option value="chennai">
+CHENNAI
+</option>
+<option value="bengaluru">
+BENGALURU
+</option>
+<option value="hydrabad">
+HYDRABAD
+</option>
+<option value="pune">
+PUNE
+</option></select>
+</td>
+</tr>
+
+<tr>
+<td><br></td>
+<td><br></td>
+</tr>
+
+<tr>
+<td>GENRE:<br></td>
+<td>
+<select name="genre">
+<option VALUE="politics">
+POLITICS
+</option>
+<option VALUE="economics">
+ECONOMICS
+</option>
+<option VALUE="sports">
+SPORTS
+</option>
+<option VALUE="technology">
+TECHNOLOGY
+</option>
+<option VALUE="industry">
+INDUSTRY
+</option>
+<option VALUE="education">
+EDUCATION
+</option>
+<option VALUE="agriculture">
+AGRICULTURE
+</select>
+</td>
+</tr>
+
+<tr>
+<td><br></td>
+<td><br></td>
+</tr>
+
+<tr>
+<td><br></td>
+<td><br></td>
+</tr>
+
+<tr>
+<td colspan="2"><input type="submit" value="SUBMIT TO EDITOR"></td>
+</tr>
+
+</table>
+</form>
+
+
+
+<table style="text-align:center;border:0px solid black;margin:10px 620px;">
+
+<tr>
+<td colspan="2"><form action="home.jsp" method="post"><input type="submit" value="BACK"></form></td>
+</tr>
+
+</table>
+
+</body>
+</html>

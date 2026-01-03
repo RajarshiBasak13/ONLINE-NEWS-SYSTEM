@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<%
+response.setHeader("pragma", "no-cache");
+response.setHeader("cache-control","no-store");
+response.setHeader("expires","0");
+response.setDateHeader("expires",-1);
+try{
+int x=0;
+Integer raj=Integer.parseInt(request.getParameter("raj1"));
+String decide=request.getParameter("decide");
+int d=0;
+Class.forName("oracle.jdbc.driver.OracleDriver");
+Connection c=DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe","RAJARSHI","123");
+Statement st1=c.createStatement();
+ResultSet rs1=st1.executeQuery("select * from ID");
+if(rs1.next()){
+ d=rs1.getInt(1);
+}
+Connection c1=DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe","RAJARSHI","123");
+PreparedStatement pst1=c1.prepareStatement("update ID set ID=? where ID='"+(d)+"'");
+pst1.setInt(1, d-1);
+pst1.executeUpdate();
+
+Statement st=c.createStatement();
+ResultSet rs=st1.executeQuery("delete from PAPER1 where ID='"+raj+"'");
+for(x=raj;x<(d);x++){
+  int u=x;
+	Statement st2=c.createStatement();
+	ResultSet rs2=st2.executeQuery("select * from PAPER1 where ID='"+(u+1)+"'");
+	PreparedStatement pst=c.prepareStatement("update PAPER1 set ID=?,PNAME=?,DATES=?,HEADLINE=?,PATH=?,CONTENTS=?,PUBLISHER=?,PUBLISHED=?,GENRE=?,COUNTRY=?,STATE=?,CITY=?,TRENDING=?,VIEWS=?,VIEWSTR=?,TIME=? where ID='"+(u+1)+"'");
+	if(rs2.next()){
+	//int one=rs1.getInt(1);
+	String two=rs2.getString(2);
+	String three=rs2.getString(3) ;
+	String four=rs2.getString(4) ;
+	String five=rs2.getString(5);
+	String six=rs2.getString(6);
+	String seven=rs2.getString(7);
+	String seven1=rs2.getString(8);
+	String eight=rs2.getString(9);
+	String nine=rs2.getString(10);
+	String ten=rs2.getString(11);
+	String eleven=rs2.getString(12);
+	String twelve=rs2.getString(13 );
+	String thr=rs2.getString(14);
+	String fteen=rs2.getString(15);
+	String sixteen=rs2.getString(16);
+
+	pst.setInt(1,u);
+	pst.setString(2,two );
+	pst.setString(3,three );
+	pst.setString(4,four );
+	pst.setString(5,five );
+	pst.setString(6,six);
+	pst.setString(7,seven);
+	pst.setString(8,seven1 );
+	pst.setString(9,eight);
+	pst.setString(10,nine );
+	pst.setString(11,ten );
+	pst.setString(12,eleven);
+	pst.setString(13,twelve);
+	pst.setString(14,thr);
+	pst.setString(15,fteen);
+	pst.setString(16,sixteen);
+	pst.executeUpdate();
+	}
+	}
+if(decide.equals("a")){
+response.sendRedirect("newsrequest.jsp");
+}
+else{
+	response.sendRedirect("approved.jsp");
+}
+}catch(Exception e){
+	out.print(e);
+}
+%>
+</body>
+</html>

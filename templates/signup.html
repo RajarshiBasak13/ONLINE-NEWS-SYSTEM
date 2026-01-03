@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+<style>
+</style>
+</head>
+<body>
+{% if "msg" in session %}
+    <h4 style="text-align:center;"><i>{{session.pop("msg")}}</i></h4>
+{% endif %}
+
+<div style="border-bottom:3px solid red;text-align:center;margin:0px;color:#9999dd;width:1350px;background-color:red;">
+<h1 style="border-bottom:0px solid red;text-align:center;margin:0px;">NEWSROOM</h1>
+<p  style="text-align:right;display:inline;"></p>
+</div>
+<h3 style="text-align:center;">you can READ as well as WRITE news<br>
+<h2 style="text-align:center;">THIS IS NEWSROOM FOR YOU!!!!!</h2></h3><br>
+<table style="border:1px solid black;padding:2px;margin:0px;width:1330px;">
+<tr>
+<td style="border-right:3px solid black;width:300px;padding:2px 20px 0px 0px;margin:10px 100px 0px 10px;">
+ <h2 style="font-size:110%;text-align:center;">feature</h2><hr>
+<ol style="font-size:110%"><li>read latest news</li>
+    <li>write latest news</li>
+    <li>view news which are on trending</li>
+    <li>all news are divided in various domain.select and view your favourite domain</li>
+    <li>see news of your particular city,state or country</li></ol>
+</td>
+<td style="border:0px solid black;width:300px;padding:2px;"></td>
+<td style="border:2px solid black;width:300px;padding:2px;text-align:center;">
+<table>
+<form action="/signup" method="post" enctype="multipart/form-data">
+<tr>
+<td style="text-align:center;font-size:120%;padding:15px;" colspan="3">create your account::<br><hr style="width:500px;"></td></tr><tr><td>
+Username:</td><td><input type="text" name="username"></td></tr><tr><td>
+Password:</td><td><input type="password" name="password"></td></tr><tr><td>
+Profile Picture:</td><td><input type="file" name="dp"></td></tr><tr><td>
+City:</td><td><input name="city" placeholder="Your nearest city"></td></tr><tr><td>
+Country:</td><td><input name="country" placeholder="Your Country"></td></tr><tr><td>
+State:</td><td><input name="state" placeholder="Your State"></td></tr><tr><td>
+Newspaper you follow:</td><td><textarea name="paper" placeholder="Some of your favourite news papers"></textarea></td></tr>
+</table>
+<input type="submit" value="submit" style="border:0px solid black;width:80px;padding:2px;font-size:110%;"><p style="text-align:center;">or</p>
+<p style="text-align:center;">already have account?<a href="/login">login to account</a></p>
+</td>
+<td style="border:0px solid black;width:100px;padding:2px;"></td>
+</tr>
+</form>
+</table>
+</body>
+</html>

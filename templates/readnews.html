@@ -1,0 +1,181 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+<style>
+body{
+background-color:#dddddd;
+}
+table tr td a:link{
+color:red;
+}
+table tr td a:visited{
+color:red;
+}
+table.jhy tr td{
+border:0px solid njh;
+width:270px;
+margin:0px 20px;
+background-color:#dddddd;
+}
+</style>
+</head>
+<body>
+<h1 style="border-bottom:3px solid red;text-align:center;margin:0px;color:rgb(0,155,255);width:1350px;background-color:red;">NEWSROOM</h1>
+<table style="width:1350px;border-collapse:collapse;" class="jhy">
+<tr style="text-align:center;background-color:darkcyne;" class="h">
+<td><a href="home.jsp" style="text-decoration:none;font-size:120%;">HOME</a></td>
+<td><a href="profile.jsp" style="text-decoration:none;font-size:120%;">PROFILE</a></td>
+<td><a href="write-news.jsp" style="text-decoration:none;font-size:120%;">WRITE NEWS</a></td>
+<td><a href="requestnews.jsp" style="text-decoration:none;font-size:120%;">REQUESTED NEWS</a></td>
+<td><a href="approved.jsp" style="text-decoration:none;font-size:120%;">APPROVED NEWS</a></td>
+</tr>
+</table>
+<%
+int t=0;
+int y;
+int na=Integer.parseInt(request.getParameter("id"));
+String v=request.getParameter("f");
+Class.forName("oracle.jdbc.driver.OracleDriver");
+Connection c=DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:xe","RAJARSHI","123");
+Statement st=c.createStatement();
+String n="yes";
+String viewstr="";
+String p="";
+int x=0;
+ResultSet rs=st.executeQuery("select * from PAPER1 where ID='"+na+"'");
+
+while(rs.next()){
+	int e=0;
+y=rs.getInt(1);
+ viewstr=rs.getString(15);
+ x=rs.getInt(14);
+ if(v.equals("j")){
+ 	int r=0;
+ 	String nam=(String)session.getAttribute("name");
+ 	for(r=0;r<viewstr.length();r++){
+ 		if(viewstr.charAt(r)!='/'){
+ 			p=p+viewstr.charAt(r);
+ 		}
+ 		else{
+ 		e=nam.compareTo(p);
+ 		if(e==0){
+ 			break;
+ 		}
+ 		else{
+ 			 if(r==(viewstr.length()-1)){
+ 			viewstr=viewstr+nam+"/";
+ 			x++;
+ 			break;
+ 			 }
+ 			 else{
+ 				p="";
+ 				continue;
+ 			 }
+ 		}
+ 		}
+ 	}
+
+ 	Statement st5=c.createStatement();
+ 	ResultSet rs1=st5.executeQuery("select * from PAPER1 where ID='"+na+"'");
+ 	PreparedStatement pst=c.prepareStatement("update PAPER1 set ID=?,PNAME=?,DATES=?,HEADLINE=?,PATH=?,CONTENTS=?,PUBLISHER=?,PUBLISHED=?,GENRE=?,COUNTRY=?,STATE=?,CITY=?,TRENDING=?,VIEWS=?,VIEWSTR=?,TIME=? where ID='"+na+"'");
+ 	if(rs1.next()){
+ 	int one=rs1.getInt(1);
+ 	String two=rs1.getString(2);
+ 	String three=rs1.getString(3) ;
+ 	String four=rs1.getString(4) ;
+ 	String five=rs1.getString(5);
+ 	String six=rs1.getString(6);
+ 	String seven=rs1.getString(7);
+ 	String s1=rs1.getString(8);
+ 	String eight=rs1.getString(9);
+ 	String nine=rs1.getString(10);
+ 	String ten=rs1.getString(11);
+ 	String eleven=rs1.getString(12);
+ 	String twelve=rs1.getString(13 );
+ 	Integer thr=rs1.getInt(14);
+ 	String fteen=rs1.getString(15);
+ 	String sixteen=rs1.getString(16);
+
+ 	pst.setInt(1, one);
+ 	pst.setString(2,two );
+ 	pst.setString(3,three );
+ 	pst.setString(4,four );
+ 	pst.setString(5,five );
+ 	pst.setString(6,six);
+ 	pst.setString(7,seven);
+ 	pst.setString(8,s1 );
+ 	pst.setString(9,eight);
+ 	pst.setString(10,nine );
+ 	pst.setString(11,ten );
+ 	pst.setString(12,eleven);
+ 	pst.setString(13,twelve);
+ 	pst.setInt(14,x);
+ 	pst.setString(15,viewstr);
+ 	pst.setString(16,sixteen);
+ 	pst.executeUpdate();
+ 	}}
+   String s9=rs.getString(2).toUpperCase();
+%>
+	<table style="border:3px solid red;width:700px;margin:20px 400px;background-color:white;">
+	<tr >
+	
+	<td colspan="2" style="text-align:center;"><h1 style="text-align:center;"><%=s9%></td>
+	</tr>
+	
+	 <tr>
+	<td><%=rs.getString(16)%></td>
+	<td style="text-align:right;"><%=rs.getString(3)%></td>
+	</tr>
+	
+	<tr>
+	<td colspan="2"><h2 style="text-align:center;"><%=rs.getString(4)%></h2></td>
+	</tr>
+	
+	<tr>
+	<td colspan="2" style="border:0px solid red;margin:50px;padding:0px 0px 0px 150px;"><img src="<%=rs.getString(5)%>" width="400px" height="300px"></td>
+	</tr>
+	
+	<tr>
+	<td colspan="2"><h4 style="text-align:center;font-size:23px;"><%=rs.getString(6)%></h4></td>
+	</tr>
+	
+	<tr>
+	<td style="text-align:right;" colspan="2"><p>by <span style="text-decoration:underline;"><%=rs.getString(7)%></p></td>
+	</tr>
+	
+	<tr>
+	<td>PUBLISHED=<%=rs.getString(8)%></td>
+	<td style="text-align:right;">GENRE=<%=rs.getString(9)%>)</td>
+	</tr>
+	
+	<tr>
+	<td colspan="2" style="text-align:center;">COUNTRY=<%=rs.getString(10)%></td>
+	</tr>
+	
+	<tr>
+	<td ">STATE=<%=rs.getString(11)%></td>
+	<td style="text-align:right;">CITY=<%=rs.getString(12)%></td>
+	</tr>
+	
+	<tr>
+	<td style="text-align:left;" colspan="2">TRENDING=<%=rs.getString(13)%></td> 
+	</tr>
+	
+	<tr>
+	<td style="text-align:center;" colspan="2">VIEWS=<%=rs.getString(14)%></td> 
+	</tr>
+	
+	</table>
+	<hr>
+	
+<%
+}
+%>
+<form action="home.jsp" method="post" style="text-align:center;border:0px solid red;width:100px;margin:0px 620px; ">
+<input type="submit" value="GO TO HOME">
+</form>
+</body>
+</html>
